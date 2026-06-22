@@ -1,0 +1,68 @@
+<style>
+  /* Search Button - Height thodi kam karne ke liye padding aur font adjust kiya */
+  .btn-search {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0.35rem 1.2rem; /* Vertical padding 0.5rem se kam karke 0.35rem ki */
+    font-size: 0.95rem;      /* Halka sa smaller font sleek look ke liye */
+  }
+
+  .btn-search:hover {
+    background-color: #fe424d;
+    color: #fff;
+  }
+
+  .btn-search i {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+
+  /* Input Field - Iski bhi height button se match karne ke liye padding kam ki */
+  .search-input {
+    border: 1px solid #ced4da !important;
+    border-radius: 25px !important;
+    padding: 0.35rem 1rem !important; /* Height matching padding */
+    width: 250px;
+    font-size: 0.95rem;
+    box-shadow: none !important;
+    text-align: center;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i> Explore</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav me-auto"></div>
+
+      <form class="d-flex align-items-center justify-content-center" role="search">
+        <input 
+          class="form-control search-input" 
+          type="search" 
+          placeholder="Search destinations" 
+        />
+        <button class="btn btn-search ms-2" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>Search
+        </button>
+      </form>
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        
+        <% if(typeof currUser === "undefined" || !currUser){ %>
+          <a class="nav-link" href="/signup"><b>Sign Up</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+        
+        <% if(typeof currUser !== "undefined" && currUser){ %>
+          <a class="nav-link" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

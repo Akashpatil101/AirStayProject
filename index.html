@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mera College Project Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        /* Map ki screen size aur look background background set karne ke liye */
+        #map { 
+            width: 100%; 
+            height: 85vh; 
+            margin-top: 10px; 
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Mera College Project Map (Fixed & Running! 🔥)</h2>
+    <div id="map"></div>
+
+    <script>
+        // Map ko center karne ke liye [Latitude, Longitude] aur Zoom level (13)
+        // Yeh Indore ke coordinates hain, aap chahein toh badal sakte hain
+        const map = L.map('map').setView([22.7196, 75.8577], 13); 
+
+        // FIXED: Yeh CARTO ka free tile server hai jo bina local server (direct file) ke bhi chal jata hai
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '© OpenStreetMap contributors © CARTO'
+        }).addTo(map);
+
+        // Map par ek marker (blue pin) dikhane ke liye
+        L.marker([22.7196, 75.8577]).addTo(map)
+            .bindPopup('Mubarak ho! Aapka map bina card ke perfect chal gaya. 🎉')
+            .openPopup();
+    </script>
+
+</body>
+</html>

@@ -32,7 +32,23 @@
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i> Explore</a>
+    <a class="navbar-brand d-inline-flex align-items-center gap-2" href="/listings">
+      <div class="brand-logo-wrapper">
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L3 12V26C3 27.6569 4.34315 29 6 29H26C27.6569 29 29 27.6569 29 26V12L16 2Z" fill="url(#logo-grad)" opacity="0.2"/>
+          <path d="M16 3.5L4.5 12.5V26.5C4.5 27.3284 5.17157 28 6 28H26C26.8284 28 27.5 27.3284 27.5 26.5V12.5L16 3.5Z" stroke="#fe424d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 28V17C12 15.8954 12.8954 15 14 15H18C19.1046 15 20 15.8954 20 17V28" stroke="#fe424d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="10" r="2" fill="#fe424d"/>
+          <defs>
+            <linearGradient id="logo-grad" x1="16" y1="2" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fe424d"/>
+              <stop offset="1" stop-color="#ff6b75"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-text">Air<span class="brand-accent">Stay</span></span>
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -40,10 +56,13 @@
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav me-auto"></div>
 
-      <form class="d-flex align-items-center justify-content-center" role="search">
+      <form class="d-flex align-items-center justify-content-center" action="/listings" method="GET" role="search">
         <input 
           class="form-control search-input" 
+          id="navbar-search-input"
           type="search" 
+          name="q"
+          value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
           placeholder="Search destinations" 
         />
         <button class="btn btn-search ms-2" type="submit">
@@ -52,7 +71,7 @@
       </form>
 
       <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+        <a class="nav-link" href="/listings/new">AirStay your home</a>
         
         <% if(typeof currUser === "undefined" || !currUser){ %>
           <a class="nav-link" href="/signup"><b>Sign Up</b></a>

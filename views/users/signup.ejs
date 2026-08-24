@@ -1,45 +1,67 @@
 <% layout("/layout/boilerplate") %>
 
-<div class="row mt-3">
-    <div class="col-6 offset-3">
-        <form action="/signup" method="POST" class="needs-validation" novalidate>
-            
-            <div class="mb-3">
-                <label for="username" class="form-label">Username</label>
-                <input 
-                    name="username" 
-                    id="username" 
-                    type="text" 
-                    class="form-control" 
-                    required
-                >
-                <div class="valid-feedback">Looks good!</div>
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+        <div class="form-card-container">
+            <div class="text-center mb-4">
+                <div class="brand-icon-box mx-auto mb-3">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h2 class="hero-title fs-2 mb-1">Create Account</h2>
+                <p class="text-muted">Join AirStay to discover luxury stays</p>
             </div>
 
-            <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input 
-                    name="email" 
-                    id="email" 
-                    type="email" 
-                    class="form-control" 
-                    required
-                >
-            </div>
+            <form action="/signup" method="POST" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="username" class="form-label"><i class="fa-solid fa-user me-1 text-info"></i> Username</label>
+                    <input 
+                        name="username" 
+                        id="username" 
+                        type="text" 
+                        placeholder="Choose a username"
+                        class="form-control" 
+                        required
+                    >
+                    <div class="valid-feedback">Looks good!</div>
+                    <div class="invalid-feedback">Please choose a username.</div>
+                </div>
 
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input 
-                    name="password" 
-                    id="password" 
-                    type="password" 
-                    class="form-control" 
-                    required
-                >
-            </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label"><i class="fa-solid fa-envelope me-1 text-info"></i> Email Address</label>
+                    <input 
+                        name="email" 
+                        id="email" 
+                        type="email" 
+                        placeholder="name@example.com"
+                        class="form-control" 
+                        required
+                    >
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
 
-            <button class="btn btn-success">SignUp</button>
+                <div class="mb-4">
+                    <label for="password" class="form-label"><i class="fa-solid fa-lock me-1 text-info"></i> Password</label>
+                    <input 
+                        name="password" 
+                        id="password" 
+                        type="password" 
+                        placeholder="Create a strong password"
+                        class="form-control" 
+                        required
+                    >
+                    <div class="invalid-feedback">Please provide a password.</div>
+                </div>
 
-        </form>
+                <button class="btn btn-form-primary mb-3">
+                    Sign Up
+                </button>
+
+                <div class="text-center mt-3">
+                    <p class="text-muted small m-0">
+                        Already have an account? <a href="/login" class="text-info fw-bold text-decoration-none">Log in</a>
+                    </p>
+                </div>
+            </form>
+        </div>
     </div>
 </div>

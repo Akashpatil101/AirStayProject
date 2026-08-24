@@ -31,7 +31,7 @@ router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingController.renderE
 
 // 4. ID Routes 
 router.route("/:id")
-    .get(isLoggedIn, wrapAsync(listingController.showListing))
+    .get(wrapAsync(listingController.showListing))
     .put(isLoggedIn, isOwner,upload.single('listing[image]'), validateListing, wrapAsync(listingController.updateListing))
     .delete(isLoggedIn, isOwner, wrapAsync(listingController.destroyListing));
 

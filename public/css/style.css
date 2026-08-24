@@ -1,131 +1,421 @@
-body {
-      font-family: "Plus Jakarta Sans", sans-serif !important;
-      display: flex;
-      flex-direction: column;
-      min-height : 100vh;
-     
-
+/* Core Dark Theme System */
+:root {
+    --bg-main: #131620;
+    --bg-navbar: #161924;
+    --bg-card: #1a1e2d;
+    --bg-input: #1e2230;
+    --bg-footer: #11131c;
+    --border-color: #242838;
+    --border-light: #2e3448;
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
+    --text-sub: #a0aec0;
+    --accent-color: #fe424d;
+    --accent-hover: #e03742;
 }
-.container{
-    flex:1;
+
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+.container {
+    flex: 1;
+}
+
+.main-container {
+    padding-top: 1rem;
+    padding-bottom: 2.5rem;
 }
 
 /* Navbar */
 .navbar {
     height: 5rem;
-    background-color: white;
+    background-color: var(--bg-navbar) !important;
+    border-bottom: 1px solid var(--border-color) !important;
 }
 
-.fa-compass {
-    color: #fe424d;
-    font-size: 2rem;
+.navbar-brand {
+    color: var(--text-main) !important;
+    font-weight: 600;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+.brand-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: rgba(254, 66, 77, 0.12);
+    border: 1px solid rgba(254, 66, 77, 0.3);
+    border-radius: 10px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.navbar-brand:hover .brand-logo-wrapper {
+    transform: scale(1.06);
+    border-color: rgba(254, 66, 77, 0.6);
+    background: rgba(254, 66, 77, 0.2);
+}
+
+.brand-text {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.3px;
+}
+
+.brand-accent {
+    color: var(--accent-color);
 }
 
 .nav-link {
-    color: #222222;
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-main) !important;
+}
+
+.nav-link b {
+    color: var(--text-main);
+}
+
+/* Navbar Search */
+.btn-search {
+    background-color: var(--accent-color) !important;
+    color: #ffffff !important;
+    border-radius: 25px !important;
+    padding: 0.35rem 1.2rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 500;
+    border: none !important;
+    transition: background-color 0.2s ease;
+}
+
+.btn-search:hover {
+    background-color: var(--accent-hover) !important;
+    color: #ffffff !important;
+}
+
+.btn-search i {
+    display: inline;
+    margin-right: 0.5rem;
+}
+
+.search-input {
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 25px !important;
+    padding: 0.35rem 1rem !important;
+    width: 250px;
+    font-size: 0.95rem;
+    box-shadow: none !important;
+    text-align: center;
+}
+
+.search-input::placeholder {
+    color: #7c849b !important;
+}
+
+.search-input:focus {
+    border-color: var(--accent-color) !important;
+    background-color: #24293a !important;
 }
 
 /* Footer */
+.f-info {
+    text-align: center;
+    min-height: 7rem;
+    background-color: var(--bg-footer) !important;
+    border-top: 1px solid var(--border-color) !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 0;
+    color: var(--text-muted);
+}
+
 .f-info-links a {
     text-decoration: none;
-    color: #222222;
+    color: var(--text-muted) !important;
+    margin: 0 0.5rem;
+    transition: color 0.2s ease;
 }
 
 .f-info-links a:hover {
     text-decoration: underline;
+    color: var(--accent-color) !important;
 }
 
 .f-info-links,
-.f-info-socials, .f-info-brand {
+.f-info-socials, 
+.f-info-brand {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-bottom: 0.4rem;
 }
 
 .f-info-socials i {
-    font-size: 1.2rem;
-    margin-right: 1rem;
+    font-size: 1.25rem;
+    margin: 0 0.6rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+    cursor: pointer;
 }
 
-.f-info {
-    text-align: center;
-    height: 8rem;
-    background-color: #ebebeb;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: space-evenly;
+.f-info-socials i:hover {
+    color: var(--accent-color);
 }
 
+.f-info-brand {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
 
 /* Cards Styling */
-
-.listing-card{
-
+.listing-card {
+    background-color: transparent !important;
     border: none !important;
     margin-bottom: 2rem;
+    color: var(--text-main) !important;
+    transition: transform 0.2s ease;
 }
 
-.card-img-top{
+.listing-card:hover {
+    transform: translateY(-3px);
+}
 
-
+.card-img-top {
     border-radius: 1rem !important;
     width: 100% !important;
-
     object-fit: cover !important;
-    
 }
 
-.card-body{
-    padding: 0% !important;
-}
-
-.card-text{
-    font-weight: 400;
-}
-
-.listing-link{
-    text-decoration:none ;
-}
-
-/* Card effect */
-.card-img-overlay{
+/* Card image overlay hover effect */
+.card-img-overlay {
     opacity: 0;
+    border-radius: 1rem;
+    transition: opacity 0.2s ease;
 }
-.card-img-overlay:hover{
+
+.card-img-overlay:hover {
     opacity: 0.2;
     background-color: white;
 }
 
-
-/* New page */
-
-.add-btn {
-    background-color: #fe424d !important;
-    border: none !important;
+.card-body {
+    padding: 0.75rem 0.25rem 0 0.25rem !important;
+    background-color: transparent !important;
+    color: var(--text-main) !important;
 }
 
+.card-text {
+    font-weight: 400;
+    color: var(--text-muted);
+}
 
-/* Edit Page */
+.card-text b {
+    color: var(--text-main);
+    font-size: 1.05rem;
+}
 
-.edit-btn{
+.price-amount {
+    color: var(--accent-color) !important;
+    font-weight: 600;
+}
 
-      background-color: #fe424d !important;
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.listing-link:hover {
+    color: inherit;
+}
+
+/* Action Buttons */
+.add-btn, .edit-btn {
+    background-color: var(--accent-color) !important;
+    color: #ffffff !important;
     border: none !important;
+    border-radius: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    transition: background-color 0.2s ease;
+}
 
+.add-btn:hover, .edit-btn:hover {
+    background-color: var(--accent-hover) !important;
 }
 
 /* Show Page */
 .show-img {
-    height: 30vh;
+    height: 35vh;
+    border-radius: 1rem !important;
 }
 
 .btns {
     display: flex;
+    gap: 0.5rem;
 }
 
 .show-card {
     padding-left: 0;
     padding-right: 0;
+    background-color: transparent !important;
 }
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+}
+
+hr {
+    border-color: var(--border-light) !important;
+    opacity: 0.8;
+}
+
+.show-card .card-body {
+    color: var(--text-main) !important;
+}
+
+.review-card, .card.col-5 {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 1rem !important;
+}
+
+/* Dark Mode Bootstrap Overrides */
+.bg-body-light {
+    background-color: var(--bg-navbar) !important;
+}
+
+.btn-dark {
+    background-color: #242938 !important;
+    color: #ffffff !important;
+    border: 1px solid var(--border-light) !important;
+}
+
+.btn-dark:hover {
+    background-color: #2e3448 !important;
+    border-color: #3e4660 !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-dark {
+    border-color: var(--border-light) !important;
+    color: var(--text-main) !important;
+    background-color: var(--bg-card) !important;
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+    color: #ffffff !important;
+}
+
+/* Form Controls & Inputs */
+.form-label {
+    color: var(--text-main) !important;
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    background-color: var(--bg-input) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-light) !important;
+    border-radius: 0.5rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(254, 66, 77, 0.2) !important;
+    background-color: #232838 !important;
+    color: var(--text-main) !important;
+}
+
+.form-control::placeholder {
+    color: #7c849b !important;
+}
+
+/* Form Card Container (New/Edit/Login/Signup) */
+.form-card-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 1.25rem;
+    padding: 2.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.brand-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(254, 66, 77, 0.15);
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+}
+
+.hero-title {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.btn-form-primary {
+    background-color: var(--accent-color) !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 0.65rem 1.5rem;
+    border-radius: 0.6rem;
+    width: 100%;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.btn-form-primary:hover {
+    background-color: var(--accent-hover) !important;
+    color: white !important;
+}
+
+/* Flash alerts in dark mode */
+.alert {
+    border-radius: 0.75rem !important;
+    font-weight: 500;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    margin-top: 0.5rem;
+}
+
+.alert-success {
+    background-color: var(--bg-card) !important;
+    border: 1px solid rgba(254, 66, 77, 0.4) !important;
+    border-left: 5px solid var(--accent-color) !important;
+    color: var(--text-main) !important;
+}
+
+.alert-danger {
+    background-color: var(--bg-card) !important;
+    border: 1px solid rgba(239, 68, 68, 0.4) !important;
+    border-left: 5px solid #ef4444 !important;
+    color: var(--text-main) !important;
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+

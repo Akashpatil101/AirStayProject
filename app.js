@@ -22,15 +22,22 @@ const listingsRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
+try {
+    const dns = require("node:dns");
+    dns.setServers(["8.8.8.8", "8.8.4.4"]);
+} catch (dnsErr) {
+    console.log("DNS setServers warning:", dnsErr.message);
+}
 
-const MONGO_URL ="mongodb://127.0.0.1:27017/wanderlust" ||  process.env.MONGO_URI ;
+const MONGO_URL = process.env.MONGO_URI || "mongodb+srv://akashpatilrvd10_db_user:Akashmangodb10@cluster0.6ecfuzi.mongodb.net/wanderlust?retryWrites=true&w=majority";
 
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
 const session = require("express-session"); 
-const { MongoStore } = require("connect-mongo");
+const connectMongo = require("connect-mongo");
+const MongoStore = connectMongo.MongoStore || connectMongo.default || connectMongo;
 const flash = require("connect-flash");
 
 app.use(express.urlencoded({ extended: true }));
@@ -38,10 +45,13 @@ app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // 1. MongoStore configuration
-const store = new MongoStore({
+const store = MongoStore.create({
     mongoUrl: MONGO_URL,
-    secret: process.env.SECRET,
     touchAfter: 24 * 3600,
+});
+
+store.on("error", (err) => {
+    console.log("ERROR in MONGO SESSION STORE", err);
 });
 
 // 2. Session Options
@@ -77,16 +87,20 @@ app.use((req, res, next) => {
 });
 
 // 5. ROUTES
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 app.use("/listings", listingsRouter);   
 app.use("/listings/:id/reviews", reviewRouter);   
 app.use("/", userRouter);
 
 // 6. DATABASE CONNECTION
-main().then(() => {
-    console.log("connected to DB");
-}).catch(err => {
-    console.log(err);
-});
+main()
+  .then(() => {
+    console.log("Connected to DB:", mongoose.connection.name);
+    console.log("DB Host:", mongoose.connection.host);
+  })
+  .catch((err) => console.log(err));
 
 async function main() {
     await mongoose.connect(MONGO_URL);
@@ -97,21 +111,15 @@ app.listen(port, () => {
     console.log("server is listening to port 8080");
 });
 
-const validateListing = (req, res, next) => {
-    let { error } = listingSchema.validate(req.body);
-    if (error) {
-        let errMsg = error.details.map((el) => el.message).join(",");
-        throw new ExpressError(400, errMsg);
-    } else {
-        next();
-    }
-};
-
-app.all(/(.*)/, (req, res, next) => {
+app.use((req, res, next) => {
     next(new ExpressError(404, "Page Not Found!"));
 });
 
 app.use((err, req, res, next) => {
-    let { statusCode = 500, message = "Something went wrong" } = err;
+    console.error("EXPRESS SERVER ERROR:", err);
+    let { statusCode = 500, message } = err;
+    if (!message || message === "Something went wrong") {
+        message = err.message || err.toString() || "Something went wrong";
+    }
     res.status(statusCode).render("error.ejs", { message });
 });

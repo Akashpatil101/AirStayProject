@@ -8,15 +8,15 @@
     </div>
     <div class="card col-6 offset-3 show-card listing-card">
         <img 
-            src="<%= listing.image.url %>" 
+            src="<%= (listing.image && listing.image.url) ? listing.image.url : 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80' %>" 
             class="card-img-top show-img" 
             alt="listing_image"
         >
         <div class="card-body">
-            <p class="card-text">Owned by <i><%= listing.Owner.username %></i></p>
+            <p class="card-text">Owned by <i><%= (listing.Owner && listing.Owner.username) ? listing.Owner.username : "Unknown Owner" %></i></p>
             <p class="card-text"><%= listing.description %></p>
             <p class="card-text">
-                &#8377; <%= listing.price.toLocaleString("en-IN") %>
+                <span class="price-amount">&#8377; <%= listing.price ? listing.price.toLocaleString("en-IN") : 0 %></span>
             </p>
             <p class="card-text"><%= listing.location %></p>
             <p class="card-text"><%= listing.country %></p>
@@ -85,7 +85,7 @@
         <% for(review of listing.reviews) { %>
             <div class="card col-5 ms-3 mb-3">
                 <div class="card-body">
-                    <h5 class="card-title">@<%= review.author.username %></h5>
+                    <h5 class="card-title">@<%= (review.author && review.author.username) ? review.author.username : "Anonymous" %></h5>
                     
                     <p class="starability-result card-text" data-rating="<%= review.rating %>"></p>
                     

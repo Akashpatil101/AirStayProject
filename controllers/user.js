@@ -19,7 +19,7 @@ module.exports.signup = async (req, res,next) => {
                 if(err){
                     next(err);
                 }
-                 req.flash("success", "Welcome to Wanderlust!");
+                 req.flash("success", "Welcome to AirStay!");
             res.redirect("/listings");
             });
            
@@ -35,7 +35,7 @@ module.exports.signup = async (req, res,next) => {
 };
 
  module.exports.login = async (req, res) => {
-        req.flash("success", "Welcome back to Wanderlust!");
+        req.flash("success", "Welcome back to AirStay!");
         let redirectUrl = res.locals.redirectUrl || "/listings";
         res.redirect( redirectUrl);
     };

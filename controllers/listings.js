@@ -7,9 +7,49 @@ const geocoder = NodeGeocoder({
     timeout: 5000
 });
 
-module.exports.index = async (req, res,next) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
+function escapeRegex(text) {
+    return text.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, "\\$&");
+}
+
+module.exports.index = async (req, res, next) => {
+    const { q, category } = req.query;
+    let filter = {};
+
+    if (q && q.trim() !== "") {
+        const searchRegex = new RegExp(escapeRegex(q.trim()), "i");
+        filter.$or = [
+            { title: searchRegex },
+            { location: searchRegex },
+            { country: searchRegex },
+            { description: searchRegex }
+        ];
+    }
+
+    if (category && category.trim() !== "") {
+        const catRegex = new RegExp(escapeRegex(category.trim()), "i");
+        if (filter.$or) {
+            filter = {
+                $and: [
+                    { $or: filter.$or },
+                    { $or: [{ title: catRegex }, { location: catRegex }, { country: catRegex }, { description: catRegex }] }
+                ]
+            };
+        } else {
+            filter.$or = [
+                { title: catRegex },
+                { location: catRegex },
+                { country: catRegex },
+                { description: catRegex }
+            ];
+        }
+    }
+
+    const allListings = await Listing.find(filter);
+    res.render("listings/index.ejs", { 
+        allListings, 
+        searchQuery: q || "", 
+        activeCategory: category || "" 
+    });
 };
 
 
@@ -35,8 +75,8 @@ module.exports.showListing= async (req, res,next) => {
 
 
 module.exports.createListing = async (req, res,next) => {
-    let url = req.file.path;
-    let filename = req.file.filename;
+    let url = req.file ? req.file.path : "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80";
+    let filename = req.file ? req.file.filename : "listingimage";
 
     let newListing = new Listing(req.body.listing);
     newListing.image = {url ,filename};
